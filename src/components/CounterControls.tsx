@@ -7,11 +7,23 @@ export default function CounterControls() {
   const dec = useUnit(decrement);
   const rst = useUnit(reset);
 
+  const handleIncrement = () => {
+    inc(step);
+  };
+
+  const handleDecrement = () => {
+    dec(step);
+  };
+
+  const handleReset = () => {
+    rst();
+  };
+
   return (
     <div>
-      <button onClick={() => inc(step)}>Increment</button>
-      <button onClick={() => dec(step)}>Decrement</button>
-      <button onClick={() => rst()}>Reset</button>
+      <button onClick={handleIncrement}>Increment</button>
+      <button onClick={handleDecrement}>Decrement</button>
+      <button onClick={handleReset}>Reset</button>
     </div>
   );
 }
